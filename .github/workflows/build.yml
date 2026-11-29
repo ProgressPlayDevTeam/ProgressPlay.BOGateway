@@ -3,14 +3,14 @@ name: Build Pull Request
 on:
   pull_request:
     types: [ opened, synchronize ]
-    branches: [ dev, main ]
+    branches: [ dev, master ]
 
 jobs:
   ci:
     uses: ProgressPlayDevTeam/Pipelines/.github/workflows/build.yml@v1
     if: |
       !(
-      github.head_ref == 'dev' && github.base_ref == 'main'
+      github.head_ref == 'dev' && github.base_ref == 'master'
       )
     permissions:
       actions: write

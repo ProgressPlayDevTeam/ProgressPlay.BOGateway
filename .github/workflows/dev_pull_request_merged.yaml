@@ -18,8 +18,8 @@ jobs:
       push: true
     secrets: inherit
 
-  # Only dev + dev-playterry are deployed from this repo (BE-Deployments apps/bo-gateway).
-  # Other envs (dev-us, staging, prod) still run the bogateway built by pp.bo.api.
+  # dev + dev-playterry deploy from here, staging from deploy-staging.yml (BE-Deployments apps/bo-gateway).
+  # Other envs (dev-us, prod) still run the bogateway built by pp.bo.api.
   cd-dev:
     needs: ci
     uses: ProgressPlayDevTeam/Pipelines/.github/workflows/deploy.yml@v1

@@ -1,16 +1,17 @@
-name: Deploy to Prod
+name: Deploy to Staging
 
 on:
   pull_request:
     types: [ closed ]
-    branches: [ main ]
+    branches: [ uat ]
 
 jobs:
+  # dev -> uat promotes the image already running in dev; any other merge into uat builds a new one.
   ci:
     uses: ProgressPlayDevTeam/Pipelines/.github/workflows/build.yml@v1
     if: |
       github.event.pull_request.merged == true &&
-      !(github.head_ref == 'dev' && github.base_ref == 'main')
+      !(github.head_ref == 'dev' && github.base_ref == 'uat')
     permissions:
       packages: write
       actions: write
@@ -20,7 +21,7 @@ jobs:
       push: true
     secrets: inherit
 
-  cd-prod:
+  cd-staging:
     needs: ci
     if: |
       github.event.pull_request.merged == true &&
@@ -28,9 +29,9 @@ jobs:
       needs.ci.result != 'failure'
     uses: ProgressPlayDevTeam/Pipelines/.github/workflows/deploy.yml@v1
     with:
-      version: ${{ needs.ci.result == 'success' && needs.ci.outputs.tag || '' }}
       repo: be
-      app: casino-bogateway
+      app: bo-gateway
+      version: ${{ needs.ci.result == 'success' && needs.ci.outputs.tag || '' }}
       env-from: dev
-      env-to: prod-bo
+      env-to: staging
     secrets: inherit

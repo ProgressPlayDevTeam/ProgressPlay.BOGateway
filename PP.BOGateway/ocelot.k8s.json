@@ -755,6 +755,20 @@
       "UpstreamHttpMethod": [ "Get" ]
     },
 
+    // PersonalGamesAdmin (Optimus "Personal Games" screens, hosted by the GameManagement API; off until PersonalGames:Admin:Enabled)
+    {
+      "DownstreamPathTemplate": "/api/PersonalGamesAdmin/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "gamemanagement",
+          "Port": 80
+        }
+      ],
+      "SwaggerKey": "gamemanagement",
+      "UpstreamPathTemplate": "/api/PersonalGamesAdmin/{everything}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete" ]
+    },
     // GameManagement
     {
       "DownstreamPathTemplate": "/api/GameManagement/{everything}",
